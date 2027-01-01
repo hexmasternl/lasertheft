@@ -2,7 +2,7 @@
 
 No firmware has been written yet. This is the intended design.
 
-**Platform:** C++ on the Arduino-ESP32 core 3.x. Libraries discussed: PubSubClient for MQTT, ESP32Servo for the MG996R, and optionally WiFiManager.
+**Platform:** C++ on the Arduino-ESP32 core 3.x. Libraries discussed: PubSubClient for MQTT, and ESP32Servo for the MG996R. Wi-Fi details arrive through [Bluetooth setup](../wifi-setup.md).
 
 ## Startup
 
@@ -27,7 +27,7 @@ stateDiagram-v2
 | Ready and armed | Solid green (proposed) | On |
 | Tripped | Solid red (proposed) | Open |
 
-1. The turret connects to the hub's Wi-Fi and announces its MAC address.
+1. The turret connects to the Wi-Fi network and announces its MAC address.
 2. The hub replies with an ID, such as `T3`. The turret stores it in flash and keeps it after a restart.
 3. The turret makes three back-and-forth sweeps, recording the distance every 1–2°.
 4. If readings at any angle differ too much (for example 5 cm or 3%), calibration fails. Someone may have walked past, or a surface may be too shiny. The turret reports this and waits for the button or a hub command.

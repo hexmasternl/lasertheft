@@ -4,7 +4,7 @@
 
 - [ ] **Servo:** keep the MG996R as is, add the potentiometer tap, or buy an STS3215? This affects wiring, firmware and the base model.
 - [ ] **Number of turrets** in the first kit.
-- [ ] **Wi-Fi setup:** WiFiManager or a fixed hotspot name on the turrets?
+- [ ] **Wi-Fi setup:** the [details still to work out](wifi-setup.md#to-work-out).
 - [ ] **Game rules:** confirm the [current rules](hub/software.md#game-rules), and decide on timers or scores.
 
 ## To design

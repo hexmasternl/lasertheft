@@ -52,6 +52,8 @@ Lidars can occasionally disturb each other when one points into another, or when
 
 The Pi is its own Wi-Fi hotspot, so the kit does not depend on a venue. For large spaces, a GL.iNet travel router can provide the network instead.
 
+The hub and turrets should also work on an existing Wi-Fi network. Turrets will receive the Wi-Fi details over Bluetooth; see [turret Wi-Fi setup](wifi-setup.md).
+
 ## Messages
 
 The hub implements these messages, and the turret firmware must follow them. All payloads are JSON. The broker listens on port 1883.

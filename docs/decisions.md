@@ -18,6 +18,7 @@ See the [status labels](README.md#status-labels) for the meaning of each status.
 | 12 | Servo | MG996R bought; feedback method undecided | Open |
 | 13 | Hub software | Go with an Angular web interface | Decided |
 | 14 | MQTT broker | Built into the hub program | Proposed |
+| 15 | Turret Wi-Fi setup | Over Bluetooth, with a code per turret | Decided |
 
 ## 1. Lidar instead of beam-break detection
 
@@ -99,3 +100,11 @@ The design started with the Feetech STS3215, which reports its real position. Th
 ## 14. Built-in MQTT broker
 
 **Why:** nothing else to install or configure on the Pi, and the whole system can be tested on a development computer. It uses the mochi-mqtt library and replaces the earlier idea of a separate Mosquitto service.
+
+## 15. Turret Wi-Fi setup over Bluetooth
+
+**Why:** turrets must also work on an existing Wi-Fi network. The ESP32-C6, Pi 4 and Zero 2 W all have Bluetooth, so no extra hardware is needed. A random code on each turret keeps the Wi-Fi password from being sent to a fake device.
+
+**Consequences:** the hub does not store the codes. On a shared network, the website needs a PIN and MQTT needs passwords. The hub's own hotspot remains the default.
+
+Details and the plan are in [turret Wi-Fi setup](wifi-setup.md).

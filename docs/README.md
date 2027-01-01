@@ -4,6 +4,7 @@
 |---|---|
 | [Project goal](project-goal.md) | What we are building, and the requirements |
 | [Architecture](architecture.md) | How turrets and hub work together, and the messages between them |
+| [Turret Wi-Fi setup](wifi-setup.md) | How turrets join the network through Bluetooth, and setup codes |
 | [Decisions](decisions.md) | What was chosen, why, and what was rejected |
 | [Open questions](open-questions.md) | What still has to be decided, checked or designed |
 | [Component lists](components.md) | Parts for the turrets, the hub and the kit |

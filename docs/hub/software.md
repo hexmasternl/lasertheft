@@ -25,6 +25,7 @@ The MQTT broker, game logic and web interface are one program. Live updates reac
 
 - Speaker output through the I2S amplifier
 - Physical buttons, key switch and OLED
+- [Turret setup over Bluetooth](../wifi-setup.md), mDNS, website PIN and MQTT passwords
 - Synchronised sweeps
 - Timers, scores or other game modes
 
