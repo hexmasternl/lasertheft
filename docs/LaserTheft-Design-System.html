@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaserTheft Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --lt-ink-950:#07090C;--lt-ink-900:#0B0F14;--lt-ink-850:#11161D;--lt-ink-800:#151B23;--lt-ink-750:#1C232D;
+  --lt-ink-700:#242D39;--lt-ink-600:#2F3946;--lt-ink-500:#4A5563;--lt-ink-400:#6E7A88;--lt-ink-300:#8B949E;
+  --lt-ink-200:#B7C0CA;--lt-ink-100:#E6EDF3;--lt-ink-50:#F5F8FB;
+  --lt-cyan-50:#ECFEFF;--lt-cyan-100:#CFFAFE;--lt-cyan-200:#A5F3FC;--lt-cyan-300:#67E8F9;--lt-cyan-400:#22D3EE;
+  --lt-cyan-500:#06B6D4;--lt-cyan-600:#0891B2;--lt-cyan-700:#0E7490;--lt-cyan-800:#155E75;--lt-cyan-900:#164E63;
+  --lt-amber-50:#FFF8EB;--lt-amber-100:#FEEBC8;--lt-amber-200:#FDD28A;--lt-amber-300:#FBBD4F;--lt-amber-400:#F5A524;
+  --lt-amber-500:#E08A0B;--lt-amber-600:#B86B07;--lt-amber-700:#8F510B;--lt-amber-800:#6B3D0E;--lt-amber-900:#4A2A0B;
+  --lt-armed:#22C55E;--lt-calibrating:#6366F1;--lt-warning:#F5A524;--lt-tripped:#EF4444;--lt-offline:#6E7A88;
+  --lt-bg:var(--lt-ink-900);--lt-surface:var(--lt-ink-800);--lt-raised:var(--lt-ink-750);--lt-field:var(--lt-ink-850);
+  --lt-border:var(--lt-ink-600);--lt-text:var(--lt-ink-100);--lt-muted:var(--lt-ink-300);
+  --lt-primary:var(--lt-cyan-400);--lt-secondary:var(--lt-amber-400);
+  --lt-font-logo:'Rajdhani',sans-serif;--lt-font-ui:'Space Grotesk',system-ui,sans-serif;--lt-font-data:'Space Mono',ui-monospace,monospace;
+  --lt-radius-sm:6px;--lt-radius-md:10px;--lt-radius-lg:14px;--lt-radius-xl:20px;--lt-radius-full:999px;
+  --lt-dur-fast:120ms;--lt-dur-base:200ms;--lt-dur-slow:320ms;--lt-ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lt-bg);color:var(--lt-text);font:400 16px/24px var(--lt-font-ui);-webkit-font-smoothing:antialiased}
+a{color:var(--lt-primary)}
+h1,h2,h3{font-weight:500;letter-spacing:-.01em;margin:0}
+.eyebrow{font:400 11px/16px var(--lt-font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--lt-muted)}
+.data{font:400 14px/20px var(--lt-font-data)}
+.muted{color:var(--lt-muted)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--lt-border)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:700 26px/1 var(--lt-font-logo);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.logo .l{color:var(--lt-cyan-400)}.logo .t{color:var(--lt-amber-400)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{color:var(--lt-muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:var(--lt-radius-md);white-space:nowrap;transition:color var(--lt-dur-fast),background var(--lt-dur-fast)}
+.nav a:hover{color:var(--lt-text);background:var(--lt-raised)}
+
+/* Sections */
+section{padding:72px 0;border-bottom:1px solid var(--lt-border)}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;max-width:720px}
+.sec-head h2{font-size:28px;line-height:34px}
+.sec-head p{margin:0;color:var(--lt-muted)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.panel{background:var(--lt-surface);border:1px solid var(--lt-border);border-radius:var(--lt-radius-lg);padding:24px}
+.panel h3{font-size:18px;line-height:24px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+.spec{margin-top:16px;padding-top:12px;border-top:1px solid var(--lt-border);font:400 12px/18px var(--lt-font-data);color:var(--lt-muted)}
+
+/* Hero */
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}
+.hero .logo{font-size:clamp(56px,11vw,128px)}
+.hero p{max-width:620px;color:var(--lt-muted);font-size:18px;line-height:28px;margin:24px 0 0}
+.beam{position:absolute;left:-10%;right:-10%;height:2px;background:linear-gradient(90deg,transparent,var(--lt-cyan-400) 30%,var(--lt-cyan-400) 70%,transparent);opacity:.55;transform-origin:center}
+.beam.b1{top:38%;transform:rotate(-6deg)}
+.beam.b2{top:64%;transform:rotate(4deg);opacity:.3}
+.hero .meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}
+@media (prefers-reduced-motion:no-preference){
+  .beam.b1{animation:drift 7s ease-in-out infinite alternate}
+  .beam.b2{animation:drift 9s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:rotate(-6deg) translateY(-20px)}to{transform:rotate(3deg) translateY(30px)}}
+}
+
+/* Logo section */
+.logo-stage{display:flex;align-items:center;justify-content:center;min-height:200px;border-radius:var(--lt-radius-lg);border:1px dashed var(--lt-ink-500)}
+.logo-stage.dark{background:var(--lt-ink-950)}
+.logo-stage.light{background:#F5F8FB}
+.logo-stage.light .l{color:var(--lt-cyan-700)}.logo-stage.light .t{color:var(--lt-amber-600)}
+.mark{width:72px;height:72px;border-radius:18px;background:var(--lt-ink-800);border:1px solid var(--lt-border);position:relative;overflow:hidden}
+.mark::before{content:"";position:absolute;left:-10%;top:50%;width:120%;height:3px;background:var(--lt-cyan-400);transform:rotate(-32deg);transform-origin:center}
+.mark::after{content:"";position:absolute;right:13px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--lt-amber-400)}
+.mark.sm{width:32px;height:32px;border-radius:8px}.mark.sm::before{height:2px}.mark.sm::after{width:5px;height:5px;right:6px;top:7px}
+.dont{position:relative}
+.dont::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 48%,var(--lt-tripped) 49%,var(--lt-tripped) 51%,transparent 52%);pointer-events:none}
+
+/* Colors */
+.swatch-row{display:grid;grid-template-columns:repeat(10,1fr);border-radius:var(--lt-radius-md);overflow:hidden;border:1px solid var(--lt-border)}
+.swatch-row.ink{grid-template-columns:repeat(13,1fr)}
+.sw{height:88px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font:400 10px/13px var(--lt-font-data)}
+.sw.key{outline:2px solid var(--lt-text);outline-offset:-2px}
+.state-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--lt-radius-lg);border:1px solid}
+.state-card i{font-size:24px}
+.state-card b{font-weight:500;display:block}
+@media (max-width:720px){.swatch-row,.swatch-row.ink{grid-template-columns:repeat(5,1fr)}.sw{height:64px}}
+
+/* Type */
+.type-row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--lt-border);align-items:baseline}
+.type-row:first-child{border-top:0}
+@media (max-width:640px){.type-row{grid-template-columns:1fr;gap:4px}}
+
+/* Buttons */
+.btn{--h:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 18px;border-radius:var(--lt-radius-md);border:1px solid transparent;font:500 15px/1 var(--lt-font-ui);cursor:pointer;transition:background var(--lt-dur-fast),color var(--lt-dur-fast),border-color var(--lt-dur-fast),transform var(--lt-dur-fast);white-space:nowrap;color:var(--lt-text);background:transparent}
+.btn i{font-size:20px}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--lt-bg),0 0 0 4px var(--lt-cyan-400)}
+.btn.sm{--h:36px;padding:0 12px;font-size:14px}.btn.sm i{font-size:16px}
+.btn.lg{--h:56px;padding:0 24px;font-size:16px;border-radius:12px}
+.btn.primary{background:var(--lt-cyan-400);color:var(--lt-ink-900)}
+.btn.primary:hover{background:var(--lt-cyan-300)}
+.btn.secondary{color:var(--lt-cyan-400);border-color:rgba(34,211,238,.5)}
+.btn.secondary:hover{background:rgba(34,211,238,.1);border-color:var(--lt-cyan-400)}
+.btn.ghost:hover{background:var(--lt-raised)}
+.btn.warning{background:var(--lt-amber-400);color:var(--lt-ink-900)}
+.btn.warning:hover{background:var(--lt-amber-300)}
+.btn.danger{background:rgba(239,68,68,.14);color:var(--lt-tripped);border-color:rgba(239,68,68,.5)}
+.btn.danger:hover{background:rgba(239,68,68,.22)}
+.btn[disabled]{background:var(--lt-ink-700);color:var(--lt-ink-400);border-color:transparent;cursor:not-allowed;transform:none}
+.btn.icon{width:var(--h);padding:0}
+.btn.block{width:100%}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(11,15,20,.3);border-top-color:var(--lt-ink-900)}
+@media (prefers-reduced-motion:no-preference){.spin{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+
+.arm{width:100%;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:var(--lt-radius-lg);background:var(--lt-ink-800);border:2px solid var(--lt-armed);color:var(--lt-text);cursor:pointer;text-align:left;font-family:var(--lt-font-ui);transition:border-color var(--lt-dur-base) var(--lt-ease)}
+.arm .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(34,197,94,.14);color:var(--lt-armed);font-size:28px;transition:all var(--lt-dur-base)}
+.arm b{display:block;font-weight:500;font-size:20px;line-height:26px}
+.arm.off{border-color:var(--lt-ink-500)}
+.arm.off .ico{background:var(--lt-ink-700);color:var(--lt-ink-300)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--lt-radius-full);font:500 12px/1 var(--lt-font-ui);border:1px solid}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-armed{color:var(--lt-armed);background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4)}
+.b-cal{color:#A5B4FC;background:rgba(99,102,241,.14);border-color:rgba(99,102,241,.45)}
+.b-warn{color:var(--lt-amber-400);background:rgba(245,165,36,.12);border-color:rgba(245,165,36,.4)}
+.b-trip{color:#F87171;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.5)}
+.b-off{color:var(--lt-ink-300);background:rgba(110,122,136,.14);border-color:rgba(110,122,136,.4)}
+.b-primary{color:var(--lt-cyan-400);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.4)}
+@media (prefers-reduced-motion:no-preference){
+  .b-cal .dot{animation:pulse 1.2s ease-in-out infinite}
+  .b-trip,.pulse-trip{animation:blink 1s steps(2,start) infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  @keyframes blink{50%{opacity:.55}}
+}
+
+/* Turret card */
+.turret{background:var(--lt-surface);border:1px solid var(--lt-border);border-radius:var(--lt-radius-lg);padding:16px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;cursor:pointer;transition:background var(--lt-dur-fast)}
+.turret:hover{background:var(--lt-raised)}
+.turret.armed{box-shadow:inset 3px 0 0 var(--lt-armed)}
+.turret.warn{border-color:rgba(245,165,36,.55)}
+.turret.trip{background:rgba(239,68,68,.08);border-color:var(--lt-tripped)}
+.turret.off{opacity:.55}
+.turret .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.turret .hd h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.turret .hd h3 i{color:var(--lt-muted);font-size:20px}
+.turret .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.turret .stats .data{display:block;margin-top:2px}
+.mini-sweep{height:64px;display:block;width:100%}
+
+/* Battery + signal */
+.batt{display:inline-flex;align-items:center;gap:8px}
+.batt .cells{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--lt-ink-500);border-radius:4px;position:relative}
+.batt .cells::after{content:"";position:absolute;right:-4px;top:4px;width:2px;height:6px;background:var(--lt-ink-500);border-radius:0 1px 1px 0}
+.batt .c{width:5px;height:10px;border-radius:1px;background:var(--lt-ink-700)}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.sig span{width:4px;border-radius:1px;background:var(--lt-ink-600)}
+.sig span:nth-child(1){height:5px}.sig span:nth-child(2){height:9px}.sig span:nth-child(3){height:14px}
+.sig.s3 span,.sig.s2 span:nth-child(-n+2),.sig.s1 span:nth-child(1){background:var(--lt-primary)}
+
+/* Stat tile + timer */
+.tile{background:var(--lt-surface);border:1px solid var(--lt-border);border-radius:var(--lt-radius-lg);padding:16px}
+.tile .v{font:700 24px/28px var(--lt-font-data);margin-top:6px;display:block}
+.tile .d{font-size:13px;color:var(--lt-muted)}
+.timer{font:700 48px/52px var(--lt-font-data);color:var(--lt-cyan-400);letter-spacing:-.01em}
+.timer.low{color:var(--lt-amber-400)}.timer.zero{color:var(--lt-tripped)}
+
+/* Radar */
+.radar{width:100%;height:auto;display:block;background:var(--lt-ink-950);border-radius:var(--lt-radius-lg);border:1px solid var(--lt-border)}
+.radar .sweep{transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){
+  .radar .sweep{animation:sweep var(--d,3s) ease-in-out infinite alternate}
+  @keyframes sweep{from{transform:rotate(calc(var(--a) - 50deg))}to{transform:rotate(calc(var(--a) + 50deg))}}
+}
+
+/* Forms */
+label.lbl{display:block;font-size:14px;color:var(--lt-muted);margin-bottom:6px}
+.input{width:100%;height:44px;padding:0 14px;border-radius:var(--lt-radius-md);background:var(--lt-field);border:1px solid var(--lt-border);color:var(--lt-text);font:400 15px var(--lt-font-ui);transition:border-color var(--lt-dur-fast)}
+.input::placeholder{color:var(--lt-ink-400)}
+.input:focus{outline:none;border-color:var(--lt-cyan-400);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.input.err{border-color:var(--lt-tripped)}
+.help{font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center}
+.help.err{color:#F87171}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238B949E' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:linear-gradient(var(--lt-cyan-400),var(--lt-cyan-400)) 0/var(--p,50%) 100% no-repeat var(--lt-ink-600);margin:14px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--lt-cyan-400);border:3px solid var(--lt-ink-900);box-shadow:0 0 0 1px var(--lt-cyan-400);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--lt-cyan-400);border:3px solid var(--lt-ink-900);cursor:pointer}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(34,211,238,.35)}
+.toggle{position:relative;width:44px;height:26px;flex:none}
+.toggle input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.toggle span{position:absolute;inset:0;border-radius:var(--lt-radius-full);background:var(--lt-ink-600);transition:background var(--lt-dur-base)}
+.toggle span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--lt-ink-50);transition:transform var(--lt-dur-base) var(--lt-ease)}
+.toggle input:checked+span{background:var(--lt-cyan-400)}
+.toggle input:checked+span::after{transform:translateX(18px);background:var(--lt-ink-900)}
+.toggle input:focus-visible+span{box-shadow:0 0 0 2px var(--lt-bg),0 0 0 4px var(--lt-cyan-400)}
+.seg{display:inline-flex;padding:3px;border-radius:var(--lt-radius-md);background:var(--lt-field);border:1px solid var(--lt-border);width:100%}
+.seg button{flex:1;height:36px;border:0;border-radius:8px;background:transparent;color:var(--lt-muted);font:500 14px var(--lt-font-ui);cursor:pointer;transition:all var(--lt-dur-fast)}
+.seg button[aria-pressed=true]{background:var(--lt-ink-700);color:var(--lt-cyan-400)}
+.check{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:15px}
+.check input{appearance:none;width:20px;height:20px;border-radius:5px;border:1.5px solid var(--lt-ink-500);background:var(--lt-field);display:grid;place-items:center;margin:0;cursor:pointer}
+.check input:checked{background:var(--lt-cyan-400);border-color:var(--lt-cyan-400)}
+.check input:checked::after{content:"";width:5px;height:10px;border:solid var(--lt-ink-900);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+
+/* Feedback */
+.banner{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:var(--lt-radius-md);border:1px solid;font-size:14px}
+.banner i{font-size:20px;flex:none}
+.banner .grow{flex:1}
+.toast{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--lt-radius-md);background:var(--lt-ink-700);border:1px solid var(--lt-ink-500);font-size:14px;box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.toast i{color:var(--lt-armed);font-size:20px}
+.dialog{background:var(--lt-ink-800);border:1px solid var(--lt-border);border-radius:var(--lt-radius-xl);padding:24px;box-shadow:0 24px 48px rgba(0,0,0,.5);max-width:380px}
+.dialog .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(239,68,68,.14);color:var(--lt-tripped);font-size:24px;margin-bottom:16px}
+.dialog p{color:var(--lt-muted);margin:8px 0 24px;font-size:15px}
+.stage{background:var(--lt-ink-950);border:1px solid var(--lt-border);border-radius:var(--lt-radius-lg);padding:32px;display:flex;align-items:center;justify-content:center;min-height:260px}
+
+/* Alarm */
+.alarm{position:fixed;inset:0;z-index:100;background:rgba(40,8,10,.94);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;border:6px solid var(--lt-tripped)}
+.alarm.on{display:flex}
+.alarm .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(239,68,68,.18);color:var(--lt-tripped);font-size:48px;margin-bottom:24px}
+.alarm h2{font-size:40px;line-height:44px;color:var(--lt-text)}
+.alarm .data{color:#FCA5A5;margin:12px 0 32px;font-size:16px}
+@media (prefers-reduced-motion:no-preference){.alarm.on{animation:alarm .6s steps(2,start) infinite}@keyframes alarm{50%{border-color:#7F1D1D}}}
+
+/* Navigation + lists */
+.phone{width:100%;max-width:380px;margin:0 auto;background:var(--lt-bg);border:1px solid var(--lt-border);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--lt-border)}
+.appbar .logo{font-size:20px}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--lt-border);background:var(--lt-ink-850)}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 12px;background:none;border:0;color:var(--lt-ink-400);font:500 11px var(--lt-font-ui);cursor:pointer}
+.tabbar button i{font-size:24px}
+.tabbar button[aria-current=page]{color:var(--lt-cyan-400)}
+.tabbar button[aria-current=page]::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:2px;background:var(--lt-cyan-400);border-radius:0 0 2px 2px}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;border-top:1px solid var(--lt-border)}
+.li:first-child{border-top:0}
+.li>i{font-size:20px;color:var(--lt-muted)}
+.li .grow{flex:1;min-width:0}
+.li .t{font-size:15px;display:block}
+.li .s{font-size:13px;color:var(--lt-muted);display:block}
+
+/* Stepper */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:32px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--lt-border)}
+.step:last-child::before{display:none}
+.step .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--lt-font-data);border:2px solid var(--lt-border);color:var(--lt-muted);background:var(--lt-bg);position:relative;z-index:1}
+.step.done .n{border-color:var(--lt-armed);color:var(--lt-armed)}
+.step.done::before{background:var(--lt-armed)}
+.step.now .n{border-color:var(--lt-calibrating);color:#A5B4FC}
+.step b{font-weight:500;display:block;line-height:32px}
+.progress{height:6px;border-radius:3px;background:var(--lt-ink-700);overflow:hidden;margin-top:6px}
+.progress span{display:block;height:100%;background:var(--lt-calibrating);border-radius:3px}
+
+/* Empty */
+.empty{text-align:center;padding:40px 24px;border:1px dashed var(--lt-ink-500);border-radius:var(--lt-radius-lg)}
+.empty i{font-size:40px;color:var(--lt-ink-400)}
+.empty h3{font-size:18px;margin:12px 0 4px}
+.empty p{color:var(--lt-muted);margin:0 0 20px;font-size:15px}
+
+/* Tokens table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--lt-border)}
+th{font:400 11px/16px var(--lt-font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--lt-muted)}
+td code{font:400 13px var(--lt-font-data);color:var(--lt-cyan-300)}
+.scroll{overflow-x:auto}
+footer{padding:48px 0;color:var(--lt-muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="row" style="gap:12px;flex-wrap:nowrap"><div class="mark sm" aria-hidden="true"></div><span class="logo"><span class="l">Laser</span><span class="t">Theft</span></span></div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#logo">Logo</a><a href="#color">Colour</a><a href="#type">Type</a><a href="#buttons">Buttons</a>
+      <a href="#components">Components</a><a href="#forms">Forms</a><a href="#feedback">Feedback</a><a href="#patterns">Patterns</a><a href="#tokens">Tokens</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero">
+  <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow">Design system · v1.0</div>
+    <h1 class="logo" style="margin-top:12px"><span class="l">Laser</span><span class="t">Theft</span></h1>
+    <p>A security control room seen through a thief's eyes. Dark, precise and calm, until a beam breaks.</p>
+    <div class="meta">
+      <span class="badge b-armed"><span class="dot"></span>Armed</span>
+      <span class="badge b-cal"><span class="dot"></span>Calibrating</span>
+      <span class="badge b-warn"><i class="ti ti-alert-triangle"></i>Low battery</span>
+      <span class="badge b-trip"><i class="ti ti-alarm"></i>Tripped</span>
+      <span class="badge b-off"><span class="dot"></span>Offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- Principles -->
+<section id="principles">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">01 · Principles</span><h2>How LaserTheft should feel</h2></div>
+    <div class="grid g3">
+      <div class="panel"><i class="ti ti-moon" style="font-size:24px;color:var(--lt-cyan-400)"></i><h3 style="margin-top:12px">Dark by default</h3><p class="muted" style="margin:4px 0 0">Played in dim, hazy rooms. Bright screens ruin the mood and night vision.</p></div>
+      <div class="panel"><i class="ti ti-alarm" style="font-size:24px;color:var(--lt-tripped)"></i><h3 style="margin-top:12px">Red means one thing</h3><p class="muted" style="margin:4px 0 0">A broken beam, an alarm or a failure. Red never decorates.</p></div>
+      <div class="panel"><i class="ti ti-bulb" style="font-size:24px;color:var(--lt-armed)"></i><h3 style="margin-top:12px">Screen matches turret</h3><p class="muted" style="margin:4px 0 0">UI states use the same colours as the turret LEDs.</p></div>
+      <div class="panel"><i class="ti ti-123" style="font-size:24px;color:var(--lt-cyan-400)"></i><h3 style="margin-top:12px">Data looks like data</h3><p class="muted" style="margin:4px 0 0">Live numbers are monospace, so they never jump as they change.</p></div>
+      <div class="panel"><i class="ti ti-wave-sine" style="font-size:24px;color:var(--lt-amber-400)"></i><h3 style="margin-top:12px">Calm until it isn't</h3><p class="muted" style="margin:4px 0 0">Slow, quiet motion during play. Sudden only when the alarm fires.</p></div>
+      <div class="panel"><i class="ti ti-eye" style="font-size:24px;color:var(--lt-cyan-400)"></i><h3 style="margin-top:12px">Glanceable</h3><p class="muted" style="margin:4px 0 0">System state readable in under a second, at arm's length.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Logo -->
+<section id="logo">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">02 · Logo</span><h2>Wordmark and logomark</h2><p>Rajdhani Bold, uppercase, +0.04 em. LASER in cyan 400, THEFT in amber 400. Rajdhani is used for the logo only.</p></div>
+    <div class="grid g2">
+      <div><div class="logo-stage dark"><span class="logo" style="font-size:64px"><span class="l">Laser</span><span class="t">Theft</span></span></div><div class="spec">Primary · on ink 900 or darker</div></div>
+      <div><div class="logo-stage light"><span class="logo" style="font-size:64px"><span class="l">Laser</span><span class="t">Theft</span></span></div><div class="spec">Light backgrounds · cyan 700 + amber 600</div></div>
+      <div><div class="logo-stage dark" style="gap:24px"><div class="mark" aria-label="LaserTheft logomark" role="img"></div><div class="mark sm" aria-hidden="true"></div></div><div class="spec">Logomark · app icon, favicon · min 24 px</div></div>
+      <div><div class="logo-stage dark" style="gap:18px;flex-direction:column;padding:24px">
+        <span class="logo dont" style="font-size:32px"><span class="t">Laser</span><span class="l">Theft</span></span>
+        <span class="logo dont" style="font-size:32px;font-family:var(--lt-font-ui)"><span class="l">Laser</span><span class="t">Theft</span></span>
+        <span class="logo dont" style="font-size:32px;text-shadow:0 0 18px var(--lt-cyan-400)"><span class="l">Laser</span><span class="t">Theft</span></span>
+      </div><div class="spec">Don't · swap colours · change font · add glow</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Colour -->
+<section id="color">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">03 · Colour</span><h2>Ink, laser and theft</h2><p>Blue-tinted near-blacks make cyan and amber glow. Key stops are outlined.</p></div>
+    <div class="stack" style="gap:28px">
+      <div><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:18px">Ink · neutrals</h3><span class="eyebrow">bg 900 · surface 800 · border 600 · text 100</span></div>
+        <div class="swatch-row ink" id="ink"></div></div>
+      <div><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:18px"><span style="color:var(--lt-cyan-400)">Cyan</span> · primary</h3><span class="eyebrow">400 = brand · actions · focus</span></div>
+        <div class="swatch-row" id="cyan"></div></div>
+      <div><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:18px"><span style="color:var(--lt-amber-400)">Amber</span> · secondary</h3><span class="eyebrow">400 = attention · warnings · timers</span></div>
+        <div class="swatch-row" id="amber"></div></div>
+      <div><h3 style="font-size:18px;margin-bottom:10px">States · match the turret LEDs</h3>
+        <div class="grid g3">
+          <div class="state-card b-armed"><i class="ti ti-shield-check"></i><div><b style="color:var(--lt-text)">Armed</b><span class="data">#22C55E · LED green</span></div></div>
+          <div class="state-card b-cal"><i class="ti ti-radar"></i><div><b style="color:var(--lt-text)">Calibrating</b><span class="data">#6366F1 · LED blue</span></div></div>
+          <div class="state-card b-warn"><i class="ti ti-alert-triangle"></i><div><b style="color:var(--lt-text)">Warning</b><span class="data">#F5A524 · amber</span></div></div>
+          <div class="state-card b-trip"><i class="ti ti-alarm"></i><div><b style="color:var(--lt-text)">Tripped</b><span class="data">#EF4444 · LED red</span></div></div>
+          <div class="state-card b-off"><i class="ti ti-plug-connected-x"></i><div><b style="color:var(--lt-text)">Offline</b><span class="data">#6E7A88 · LED off</span></div></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Type -->
+<section id="type">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">04 · Typography</span><h2>Space Grotesk speaks, Space Mono measures</h2></div>
+    <div class="panel">
+      <div class="type-row"><span class="eyebrow">Display · 40/44</span><span style="font-size:40px;line-height:44px;font-weight:500;letter-spacing:-.01em">Vault cracked</span></div>
+      <div class="type-row"><span class="eyebrow">H1 · 28/34</span><span style="font-size:28px;line-height:34px;font-weight:500">Turrets</span></div>
+      <div class="type-row"><span class="eyebrow">H2 · 22/28</span><span style="font-size:22px;line-height:28px;font-weight:500">Game settings</span></div>
+      <div class="type-row"><span class="eyebrow">H3 · 18/24</span><span style="font-size:18px;line-height:24px;font-weight:500">Turret T3</span></div>
+      <div class="type-row"><span class="eyebrow">Body · 16/24</span><span>Place each turret, switch it on and wait for the green light.</span></div>
+      <div class="type-row"><span class="eyebrow">Small · 14/20</span><span style="font-size:14px;line-height:20px" class="muted">Last seen 2 minutes ago</span></div>
+      <div class="type-row"><span class="eyebrow">Eyebrow · mono 11</span><span class="eyebrow" style="color:var(--lt-text)">Time to vault</span></div>
+      <div class="type-row"><span class="eyebrow">Data · mono 14</span><span class="data">042° · 3.18 m · 7.64 V</span></div>
+      <div class="type-row"><span class="eyebrow">Timer · mono 48</span><span class="timer">02:47.3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Buttons -->
+<section id="buttons">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">05 · Buttons</span><h2>One primary per screen</h2><p>Labels are verbs in sentence case. Medium (44 px) is the default; large (56 px) for the main action at the bottom of a screen.</p></div>
+    <div class="grid g2">
+      <div class="panel stack">
+        <h3>Variants</h3>
+        <div class="row"><button class="btn primary"><i class="ti ti-player-play"></i>Start heist</button><button class="btn secondary"><i class="ti ti-target"></i>Recalibrate</button><button class="btn ghost"><i class="ti ti-settings"></i>Settings</button></div>
+        <div class="row"><button class="btn warning"><i class="ti ti-refresh"></i>Fix 2 turrets</button><button class="btn danger"><i class="ti ti-trash"></i>Remove turret</button></div>
+        <div class="spec">primary · secondary · ghost · warning · danger</div>
+      </div>
+      <div class="panel stack">
+        <h3>Sizes and states</h3>
+        <div class="row"><button class="btn primary sm">Small</button><button class="btn primary">Medium</button><button class="btn primary lg">Large</button></div>
+        <div class="row"><button class="btn primary" id="loadBtn"><span class="spin"></span>Connecting…</button><button class="btn primary" disabled>Disabled</button><button class="btn secondary icon" aria-label="Identify turret"><i class="ti ti-bulb"></i></button><button class="btn ghost icon" aria-label="More"><i class="ti ti-dots"></i></button></div>
+        <div class="spec">36 · 44 · 56 px · loading · disabled · icon-only · focus = 2 px cyan ring</div>
+      </div>
+      <div class="panel stack" style="grid-column:1/-1">
+        <h3>Arm control · the hero button</h3>
+        <p class="muted" style="margin:0">Tap it to switch states. The border and icon take the state colour.</p>
+        <button class="arm" id="arm" aria-pressed="true"><span class="ico"><i class="ti ti-shield-check"></i></span><span style="flex:1"><b id="armTitle">System armed</b><span class="muted" id="armSub">4 turrets sweeping · tap to disarm</span></span><i class="ti ti-chevron-right muted" style="font-size:22px"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Components -->
+<section id="components">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">06 · Components</span><h2>Turrets, radar and live data</h2></div>
+    <h3 style="font-size:18px;margin-bottom:12px">Turret card · four states</h3>
+    <div class="grid g4" id="turrets"></div>
+
+    <div class="grid g2" style="margin-top:24px">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:14px"><h3>Radar view</h3><span class="badge b-primary"><span class="dot"></span>Live</span></div>
+        <svg class="radar" viewBox="0 0 400 260" role="img" aria-label="Room map with four turrets sweeping, T4 tripped">
+          <defs><pattern id="gridp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#151B23" stroke-width="1"/></pattern></defs>
+          <rect width="400" height="260" fill="url(#gridp)"/>
+          <rect x="16" y="16" width="368" height="228" rx="6" fill="none" stroke="#2F3946" stroke-dasharray="4 4"/>
+          <g id="radarTurrets"></g>
+          <rect x="300" y="100" width="56" height="56" rx="6" fill="rgba(245,165,36,.1)" stroke="#F5A524"/>
+          <text x="328" y="132" text-anchor="middle" fill="#F5A524" font-family="Space Mono" font-size="10">VAULT</text>
+        </svg>
+      </div>
+      <div class="stack">
+        <div class="panel">
+          <span class="eyebrow">Time to vault</span>
+          <div class="timer" id="timer">02:47.3</div>
+          <div class="row" style="margin-top:8px"><span class="badge b-primary">Running</span><span class="muted" style="font-size:13px">Turns amber under 30 s, red at zero</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="tile"><span class="eyebrow">Beams broken</span><span class="v">3</span><span class="d">Round 2</span></div>
+          <div class="tile"><span class="eyebrow">Best time</span><span class="v">01:52</span><span class="d">Sanne</span></div>
+          <div class="tile"><span class="eyebrow">Lives</span><span class="v" style="color:var(--lt-amber-400)">1/3</span><span class="d">Left</span></div>
+        </div>
+        <div class="panel">
+          <div class="row" style="justify-content:space-between"><span class="eyebrow">Battery · 2S pack</span><span class="eyebrow">Signal</span></div>
+          <div class="row" style="justify-content:space-between;margin-top:10px">
+            <div class="stack" style="gap:8px" id="batts"></div>
+            <div class="stack" style="gap:12px;align-items:flex-end">
+              <span class="row" style="gap:8px"><span class="sig s3"><span></span><span></span><span></span></span><span class="data">-52 dBm</span></span>
+              <span class="row" style="gap:8px"><span class="sig s2"><span></span><span></span><span></span></span><span class="data">-67 dBm</span></span>
+              <span class="row" style="gap:8px"><span class="sig s1"><span></span><span></span><span></span></span><span class="data">-81 dBm</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Forms -->
+<section id="forms">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">07 · Forms</span><h2>Turret and game settings</h2></div>
+    <div class="grid g2">
+      <div class="panel stack" style="gap:20px">
+        <div><label class="lbl" for="tname">Turret name</label><input class="input" id="tname" value="Hallway left"></div>
+        <div><label class="lbl" for="tname2">Game name</label><input class="input err" id="tname2" placeholder="Operation…" aria-describedby="e1"><div class="help err" id="e1"><i class="ti ti-alert-circle"></i>Give the heist a name first</div></div>
+        <div><label class="lbl" for="sel">Start angle</label><select class="input" id="sel"><option>Centre (0°)</option><option>Left edge (−50°)</option><option>Right edge (+50°)</option></select></div>
+      </div>
+      <div class="panel stack" style="gap:18px">
+        <div><div class="slider-head"><label class="lbl" for="spd" style="margin:0">Sweep speed</label><span class="data" id="spdv">40°/s</span></div><input type="range" id="spd" min="10" max="90" value="40" step="5"></div>
+        <div><div class="slider-head"><label class="lbl" for="pause" style="margin:0">Pause at edges</label><span class="data" id="pausev">0.5 s</span></div><input type="range" id="pause" min="0" max="30" value="5" step="1"></div>
+        <div><span class="lbl">Difficulty</span><div class="seg" role="group" aria-label="Difficulty"><button aria-pressed="false">Rookie</button><button aria-pressed="true">Pro</button><button aria-pressed="false">Mastermind</button></div></div>
+        <div class="row" style="justify-content:space-between"><span><span style="display:block">Turret enabled</span><span class="muted" style="font-size:13px">Include T3 in the next game</span></span><label class="toggle"><input type="checkbox" checked aria-label="Turret enabled"><span></span></label></div>
+        <label class="check"><input type="checkbox" checked>Sound the siren on the hub</label>
+        <label class="check"><input type="checkbox">Vibrate players' phones</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feedback -->
+<section id="feedback">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">08 · Feedback</span><h2>Banners, toasts, dialogs and the alarm</h2></div>
+    <div class="stack">
+      <div class="banner b-trip"><i class="ti ti-alarm"></i><span class="grow" style="color:var(--lt-text)">Beam broken · <span class="data">T4 at 027°</span></span><button class="btn danger sm">Reset</button></div>
+      <div class="banner b-warn"><i class="ti ti-battery-1"></i><span class="grow" style="color:var(--lt-text)">T3 battery low · <span class="data">6.8 V</span> · about 20 minutes left</span></div>
+      <div class="banner b-cal"><i class="ti ti-radar"></i><span class="grow" style="color:var(--lt-text)">Calibrating T2 · sweep 2 of 3</span></div>
+      <div class="banner b-primary"><i class="ti ti-info-circle"></i><span class="grow" style="color:var(--lt-text)">Spray some haze to make the beams visible.</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="stage"><div class="toast"><i class="ti ti-circle-check"></i>T3 recalibrated</div></div>
+      <div class="stage"><div class="dialog"><div class="ic"><i class="ti ti-trash"></i></div><h3 style="font-size:18px">Remove turret T3?</h3><p>It will forget its ID and calibration. You can add it again by switching it on.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost">Cancel</button><button class="btn danger">Remove</button></div></div></div>
+      <div class="stage" style="flex-direction:column;gap:16px;text-align:center"><i class="ti ti-alarm" style="font-size:40px;color:var(--lt-tripped)"></i><div><h3 style="font-size:18px">Alarm takeover</h3><p class="muted" style="margin:4px 0 0;font-size:14px">Full screen, siren and vibration</p></div><button class="btn danger" id="alarmBtn"><i class="ti ti-player-play"></i>Trigger demo</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Patterns -->
+<section id="patterns">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">09 · Patterns</span><h2>Screens put together</h2><p>Dashboard with app bar and tab bar, the calibration flow that mirrors the turret LED, a settings list and an empty state.</p></div>
+    <div class="grid g3" style="align-items:start">
+      <div class="phone">
+        <div class="appbar"><span class="logo"><span class="l">Laser</span><span class="t">Theft</span></span><span class="badge b-armed"><span class="dot"></span>Armed</span></div>
+        <div style="padding:16px" class="stack">
+          <div><span class="eyebrow">Operation vault · time left</span><div class="timer" style="font-size:40px;line-height:44px">02:47.3</div></div>
+          <div class="turret armed" style="padding:12px"><div class="hd"><h3 style="font-size:16px"><i class="ti ti-radar"></i>T1 Hallway</h3><span class="badge b-armed">Armed</span></div><span class="data muted">042° · 3.18 m · 7.6 V</span></div>
+          <div class="turret warn" style="padding:12px"><div class="hd"><h3 style="font-size:16px"><i class="ti ti-radar"></i>T3 Stairs</h3><span class="badge b-warn">Low battery</span></div><span class="data" style="color:var(--lt-amber-400)">6.8 V · ~20 min left</span></div>
+          <div class="turret trip pulse-trip" style="padding:12px"><div class="hd"><h3 style="font-size:16px;color:#F87171"><i class="ti ti-radar" style="color:#F87171"></i>T4 Vault door</h3><span class="badge b-trip">Tripped</span></div><span class="data" style="color:#FCA5A5">Beam broken at 027°</span></div>
+          <button class="btn primary lg block"><i class="ti ti-shield-off"></i>Disarm all</button>
+        </div>
+        <div class="tabbar"><button aria-current="page"><i class="ti ti-layout-dashboard"></i>Dashboard</button><button><i class="ti ti-radar"></i>Turrets</button><button><i class="ti ti-device-gamepad-2"></i>Game</button><button><i class="ti ti-settings"></i>Settings</button></div>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <div class="row" style="justify-content:space-between;margin-bottom:18px"><h3>Adding turret</h3><span class="data muted">MAC …3F:A2</span></div>
+          <div class="steps">
+            <div class="step done"><span class="n"><i class="ti ti-check"></i></span><div><b>Connected to hub</b><span class="muted" style="font-size:13px">LED blinked red</span></div></div>
+            <div class="step done"><span class="n"><i class="ti ti-check"></i></span><div><b>ID assigned · <span class="data">T5</span></b><span class="muted" style="font-size:13px">LED turned blue</span></div></div>
+            <div class="step now"><span class="n">3</span><div><b>Calibrating · sweep 2 of 3</b><div class="progress"><span style="width:58%"></span></div></div></div>
+            <div class="step"><span class="n">4</span><div><b class="muted">Ready · laser on</b></div></div>
+          </div>
+        </div>
+        <div class="empty"><i class="ti ti-radar-off"></i><h3>No turrets yet</h3><p>Switch on a turret and it will appear here.</p><button class="btn secondary"><i class="ti ti-book"></i>Setup guide</button></div>
+      </div>
+
+      <div class="panel" style="padding:8px 0">
+        <div style="padding:12px 16px 8px"><span class="eyebrow">Turret T3 · settings</span></div>
+        <div class="list">
+          <div class="li"><i class="ti ti-tag"></i><span class="grow"><span class="t">Name</span><span class="s">Stairs</span></span><i class="ti ti-chevron-right muted"></i></div>
+          <div class="li"><i class="ti ti-gauge"></i><span class="grow"><span class="t">Sweep speed</span></span><span class="data">40°/s</span></div>
+          <div class="li"><i class="ti ti-player-pause"></i><span class="grow"><span class="t">Pause at edges</span></span><span class="data">0.5 s</span></div>
+          <div class="li"><i class="ti ti-battery-2"></i><span class="grow"><span class="t">Battery</span><span class="s">About 20 minutes left</span></span><span class="data" style="color:var(--lt-amber-400)">6.8 V</span></div>
+          <div class="li"><i class="ti ti-wifi"></i><span class="grow"><span class="t">Signal</span><span class="s">Heartbeat 1 s ago</span></span><span class="data">-67 dBm</span></div>
+          <div class="li"><i class="ti ti-target"></i><span class="grow"><span class="t">Recalibrate</span><span class="s">Runs three sweeps</span></span><i class="ti ti-chevron-right muted"></i></div>
+          <div class="li"><i class="ti ti-trash" style="color:var(--lt-tripped)"></i><span class="grow"><span class="t" style="color:#F87171">Remove turret</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tokens -->
+<section id="tokens">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">10 · Tokens</span><h2>Spacing, radius and motion</h2><p>The full CSS token list is in the markdown file.</p></div>
+    <div class="grid g2">
+      <div class="panel scroll"><table>
+        <thead><tr><th>Token</th><th>Value</th><th>Preview</th></tr></thead>
+        <tbody id="spaceRows"></tbody></table></div>
+      <div class="stack">
+        <div class="panel scroll"><table>
+          <thead><tr><th>Radius</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>--lt-radius-sm</code></td><td class="data">6px</td><td>Badges</td></tr>
+            <tr><td><code>--lt-radius-md</code></td><td class="data">10px</td><td>Buttons, inputs</td></tr>
+            <tr><td><code>--lt-radius-lg</code></td><td class="data">14px</td><td>Cards</td></tr>
+            <tr><td><code>--lt-radius-xl</code></td><td class="data">20px</td><td>Dialogs, sheets</td></tr>
+            <tr><td><code>--lt-radius-full</code></td><td class="data">999px</td><td>Pills, toggles</td></tr>
+          </tbody></table></div>
+        <div class="panel scroll"><table>
+          <thead><tr><th>Motion</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>--lt-dur-fast</code></td><td class="data">120ms</td><td>Hover, press</td></tr>
+            <tr><td><code>--lt-dur-base</code></td><td class="data">200ms</td><td>Toggles</td></tr>
+            <tr><td><code>--lt-dur-slow</code></td><td class="data">320ms</td><td>Sheets, screens</td></tr>
+            <tr><td><code>alarm</code></td><td class="data">600ms</td><td>Tripped pulse</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap row" style="justify-content:space-between"><span class="logo" style="font-size:18px"><span class="l">Laser</span><span class="t">Theft</span></span><span>Design system v1.0 · Space Grotesk, Space Mono, Rajdhani · Tabler Icons</span></div></footer>
+
+<div class="alarm" id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarmTitle">
+  <div class="ring"><i class="ti ti-alarm"></i></div>
+  <span class="eyebrow" style="color:#FCA5A5">Alarm · operation vault</span>
+  <h2 id="alarmTitle" style="margin-top:8px">Beam broken</h2>
+  <div class="data">T4 Vault door · 027° · 2.41 m</div>
+  <button class="btn lg" style="background:var(--lt-text);color:var(--lt-ink-900)" id="alarmReset"><i class="ti ti-refresh"></i>Reset alarm</button>
+</div>
+
+<script>
+const sw=(id,list,key,darkFrom)=>{const el=document.getElementById(id);list.forEach(([n,h],i)=>{const d=document.createElement('div');d.className='sw'+(key.includes(n)?' key':'');d.style.background=h;d.style.color=i>=darkFrom?'#0B0F14':'#E6EDF3';if(id==='ink')d.style.color=i>=10?'#0B0F14':'#E6EDF3';d.innerHTML=`<b>${n}</b>${h}`;el.appendChild(d)})};
+sw('ink',[['950','#07090C'],['900','#0B0F14'],['850','#11161D'],['800','#151B23'],['750','#1C232D'],['700','#242D39'],['600','#2F3946'],['500','#4A5563'],['400','#6E7A88'],['300','#8B949E'],['200','#B7C0CA'],['100','#E6EDF3'],['50','#F5F8FB']],['900','800','600','300','100'],0);
+const flip=l=>l.map(x=>x);
+sw('cyan',[['50','#ECFEFF'],['100','#CFFAFE'],['200','#A5F3FC'],['300','#67E8F9'],['400','#22D3EE'],['500','#06B6D4'],['600','#0891B2'],['700','#0E7490'],['800','#155E75'],['900','#164E63']],['400'],0);
+sw('amber',[['50','#FFF8EB'],['100','#FEEBC8'],['200','#FDD28A'],['300','#FBBD4F'],['400','#F5A524'],['500','#E08A0B'],['600','#B86B07'],['700','#8F510B'],['800','#6B3D0E'],['900','#4A2A0B']],['400'],0);
+['cyan','amber'].forEach(id=>[...document.getElementById(id).children].forEach((d,i)=>d.style.color=i<=5?'#0B0F14':'#E6EDF3'));
+
+// Turret cards
+const T=[
+ {n:'T1 Hallway',cls:'armed',b:'<span class="badge b-armed"><span class="dot"></span>Armed</span>',a:'042°',d:'3.18 m',v:'7.6 V',col:'#22D3EE',ang:42},
+ {n:'T2 Kitchen',cls:'',b:'<span class="badge b-cal"><span class="dot"></span>Calibrating</span>',a:'—',d:'sweep 2/3',v:'7.9 V',col:'#6366F1',ang:-10},
+ {n:'T3 Stairs',cls:'warn',b:'<span class="badge b-warn"><i class="ti ti-battery-1"></i>Low</span>',a:'-18°',d:'4.02 m',v:'6.8 V',col:'#22D3EE',ang:-18,vc:'#F5A524'},
+ {n:'T4 Vault',cls:'trip',b:'<span class="badge b-trip"><i class="ti ti-alarm"></i>Tripped</span>',a:'027°',d:'2.41 m',v:'7.4 V',col:'#EF4444',ang:27},
+];
+const arc=(ang,col)=>{const cx=100,cy=60,r=52,rad=x=>(x-90)*Math.PI/180,p=x=>[cx+r*Math.cos(rad(x)),cy+r*Math.sin(rad(x))];const [x1,y1]=p(-50),[x2,y2]=p(50),[bx,by]=p(ang);
+return `<svg class="mini-sweep" viewBox="0 0 200 64" aria-hidden="true"><path d="M${cx} ${cy} L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${col}" fill-opacity=".08" stroke="${col}" stroke-opacity=".35"/><line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="4" fill="${col}"/></svg>`};
+document.getElementById('turrets').innerHTML=T.map(t=>`<div class="turret ${t.cls}" tabindex="0" role="button" aria-label="${t.n}"><div class="hd"><h3><i class="ti ti-radar"></i>${t.n}</h3>${t.b}</div>${arc(t.ang,t.col)}<div class="stats"><div><span class="eyebrow">Angle</span><span class="data">${t.a}</span></div><div><span class="eyebrow">Dist</span><span class="data">${t.d}</span></div><div><span class="eyebrow">Batt</span><span class="data" style="color:${t.vc||'inherit'}">${t.v}</span></div></div></div>`).join('')+
+`<div class="turret off" tabindex="0" role="button" aria-label="T5 offline" style="grid-column:auto"><div class="hd"><h3><i class="ti ti-radar-off"></i>T5 Garden</h3><span class="badge b-off"><span class="dot"></span>Offline</span></div><span class="muted" style="font-size:14px">Last seen 2 min ago</span></div>`;
+
+// Radar
+const R=[{x:60,y:60,a:120,c:'#22D3EE',d:'3s'},{x:60,y:210,a:60,c:'#22D3EE',d:'4s'},{x:200,y:30,a:180,c:'#22D3EE',d:'2.5s'},{x:250,y:230,a:20,c:'#EF4444',d:'1.6s'}];
+const rg=document.getElementById('radarTurrets');
+rg.innerHTML=R.map((t,i)=>{const r=95,rad=x=>(x-90)*Math.PI/180,p=x=>[t.x+r*Math.cos(rad(x)),t.y+r*Math.sin(rad(x))];const [x1,y1]=p(t.a-50),[x2,y2]=p(t.a+50);
+return `<path d="M${t.x} ${t.y} L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${t.c}" fill-opacity="${t.c==='#EF4444'?.16:.07}"/>
+<g class="sweep" style="--a:${t.a}deg;--d:${t.d};transform-origin:${t.x}px ${t.y}px;transform:rotate(${t.a}deg)"><line x1="${t.x}" y1="${t.y}" x2="${t.x}" y2="${t.y-r}" stroke="${t.c}" stroke-width="1.6"/></g>
+<circle cx="${t.x}" cy="${t.y}" r="7" fill="#151B23" stroke="${t.c}" stroke-width="2"/><text x="${t.x+11}" y="${t.y+4}" fill="${t.c}" font-family="Space Mono" font-size="10">T${i+1}</text>`}).join('');
+
+// Batteries
+const B=[[4,'7.9 V','#22C55E'],[3,'7.6 V','#22C55E'],[2,'7.1 V','#F5A524'],[1,'6.7 V','#EF4444']];
+document.getElementById('batts').innerHTML=B.map(([n,v,c])=>`<span class="batt"><span class="cells">${[0,1,2,3].map(i=>`<span class="c" style="background:${i<n?c:''}"></span>`).join('')}</span><span class="data" style="color:${c}">${v}</span></span>`).join('');
+
+// Spacing rows
+const S=[[1,4],[2,8],[3,12],[4,16],[6,24],[8,32],[12,48],[16,64]];
+document.getElementById('spaceRows').innerHTML=S.map(([n,v])=>`<tr><td><code>--lt-space-${n}</code></td><td class="data">${v}px</td><td><span style="display:inline-block;height:10px;width:${v}px;background:var(--lt-cyan-400);border-radius:2px"></span></td></tr>`).join('');
+
+// Arm toggle
+const arm=document.getElementById('arm');
+arm.addEventListener('click',()=>{const on=arm.getAttribute('aria-pressed')!=='true';arm.setAttribute('aria-pressed',on);arm.classList.toggle('off',!on);
+ arm.querySelector('.ico i').className='ti '+(on?'ti-shield-check':'ti-shield-off');
+ document.getElementById('armTitle').textContent=on?'System armed':'System disarmed';
+ document.getElementById('armSub').textContent=on?'4 turrets sweeping · tap to disarm':'Lasers off · tap to arm';});
+
+// Sliders
+const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+const spd=document.getElementById('spd'),pause=document.getElementById('pause');
+spd.addEventListener('input',()=>{document.getElementById('spdv').textContent=spd.value+'°/s';fill(spd)});
+pause.addEventListener('input',()=>{document.getElementById('pausev').textContent=(pause.value/10).toFixed(1)+' s';fill(pause)});
+fill(spd);fill(pause);
+
+// Segmented
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))}));
+
+// Error clears on input
+document.getElementById('tname2').addEventListener('input',e=>{e.target.classList.remove('err');document.getElementById('e1').textContent=''});
+
+// Timer
+let t=167.3;const te=document.getElementById('timer');
+setInterval(()=>{t=t<=0?167.3:+(t-0.1).toFixed(1);const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');te.textContent=`${String(m).padStart(2,'0')}:${s}`;te.className='timer'+(t<=0?' zero':t<30?' low':'')},100);
+
+// Alarm
+const al=document.getElementById('alarm');
+document.getElementById('alarmBtn').addEventListener('click',()=>{al.classList.add('on');document.getElementById('alarmReset').focus()});
+document.getElementById('alarmReset').addEventListener('click',()=>{al.classList.remove('on');document.getElementById('alarmBtn').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')al.classList.remove('on')});
+</script>
+</body>
+</html>
