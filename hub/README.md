@@ -42,42 +42,7 @@ Run the tests with `go test ./...`.
 
 ## Install on the Raspberry Pi
 
-Use **Raspberry Pi OS Lite (64-bit)**. Build and copy the program from your computer, replacing `user@raspberrypi`:
-
-```powershell
-./build.ps1
-scp bin/lasertheft-hub deploy/lasertheft-hub.service user@raspberrypi:
-```
-
-Then, on the Pi:
-
-```bash
-sudo install -m 755 lasertheft-hub /usr/local/bin/
-sudo install -m 644 lasertheft-hub.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable lasertheft-hub
-sudo systemctl restart lasertheft-hub
-```
-
-Open `http://raspberrypi.local`, or the Pi's IP address. View the log with `journalctl -u lasertheft-hub -f`.
-
-Repeat the same steps to update.
-
-### Make the Pi a Wi-Fi hotspot
-
-> This disconnects the Pi from your own Wi-Fi, including an SSH session over Wi-Fi. Install the hub first.
-
-```bash
-sudo nmcli connection add type wifi ifname wlan0 con-name lasertheft ssid lasertheft \
-  802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared \
-  wifi-sec.key-mgmt wpa-psk wifi-sec.psk 'CHOOSE-A-PASSWORD' \
-  connection.autoconnect yes connection.autoconnect-priority 10
-sudo nmcli connection up lasertheft
-```
-
-Connect a phone to `lasertheft` and open `http://10.42.0.1`. Turrets use the same address on port 1883.
-
-To return to your own Wi-Fi: `sudo nmcli connection down lasertheft`.
+See [install.md](install.md).
 
 ## Security
 

@@ -21,7 +21,7 @@
 - [ ] Potentiometer voltage stays below 3.3 V over the whole sweep, if that option is chosen.
 - [ ] Repeatability of the sweep, and a suitable calibration tolerance.
 - [ ] Battery runtime.
-- [ ] Hub on a real Pi Zero 2 W: Wi-Fi range, number of devices and the siren output.
+- [ ] Hub on a real Pi Zero 2 W: Wi-Fi range, number of devices and the siren output. It has only run on a Pi 4 so far.
 - [ ] Laser output class of the purchased module.
 
 ## Points found while documenting

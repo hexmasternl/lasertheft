@@ -2,7 +2,7 @@
 
 The hub is a **Raspberry Pi Zero 2 W** in a 3D-printed box, powered by a USB power bank. See the [component list](../components.md#hub).
 
-The original Pi Zero and Zero W do not work: the software is built for a 64-bit processor.
+The software is a 32-bit ARMv6 build, so it should also start on an original Pi Zero W, but that is untested.
 
 ## Points to check for the Zero 2 W
 
