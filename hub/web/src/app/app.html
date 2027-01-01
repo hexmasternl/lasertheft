@@ -1,0 +1,61 @@
+<header class="top">
+  <h1>Lasertheft</h1>
+  <button type="button" [attr.aria-pressed]="sound()" (click)="toggleSound()">
+    Sound on this device: {{ sound() ? 'on' : 'off' }}
+  </button>
+</header>
+
+@if (hub.state(); as state) {
+  @if (!hub.connected()) {
+    <p class="notice" role="alert">Connection to the hub lost. Reconnecting…</p>
+  }
+  @if (hub.error(); as error) {
+    <p class="notice" role="alert">{{ error }} <button type="button" (click)="hub.error.set('')">Dismiss</button></p>
+  }
+
+  <main [inert]="!hub.connected()">
+    <section class="control" [class.alarm]="state.alarm" [class.armed]="state.armed">
+      <div aria-live="assertive">
+        <h2>{{ state.alarm ? 'Alarm' : state.armed ? 'Armed' : 'Disarmed' }}</h2>
+        <p>{{ alarmText() || readyCount() + ' of ' + state.turrets.length + ' turrets ready' }}</p>
+      </div>
+      <div class="actions">
+        @if (state.alarm) {
+          <button type="button" class="primary" (click)="hub.resetAlarm()">Reset alarm</button>
+        }
+        @if (state.armed) {
+          <button type="button" [class.primary]="!state.alarm" (click)="hub.disarm()">Disarm</button>
+        } @else if (!state.alarm) {
+          <button type="button" class="primary" (click)="hub.arm()" [disabled]="!readyCount()">Arm</button>
+        }
+        @if (!state.alarm) {
+          <button type="button" class="danger" (click)="hub.soundAlarm()">Sound alarm</button>
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Turrets</h2>
+      <div class="turrets">
+        @for (turret of state.turrets; track turret.id) {
+          <app-turret-card [turret]="turret" [tripped]="state.alarm?.turretId === turret.id" />
+        } @empty {
+          <p class="muted">No turrets yet. Switch one on and it appears here.</p>
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Activity</h2>
+      <ol>
+        @for (event of state.events; track event.seq) {
+          <li><time>{{ hub.localTime(event.time) }}</time> {{ event.text }}</li>
+        } @empty {
+          <li class="muted">Nothing has happened yet.</li>
+        }
+      </ol>
+    </section>
+  </main>
+} @else {
+  <p class="muted">Connecting to the hub…</p>
+}

@@ -1,0 +1,19 @@
+:host { display: block; max-width: 64rem; margin: 0 auto; padding: 1rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+h1 { margin: 0; font-size: 1.4rem; }
+h2 { font-size: 1.1rem; margin: 2rem 0 .75rem; }
+main[inert] { opacity: .45; }
+.control { padding: 1.5rem; background: var(--panel); border: 2px solid var(--line); border-radius: 12px; }
+.control h2 { margin: 0; font-size: 2.2rem; }
+.control p { margin: .25rem 0 1.25rem; }
+.control.armed { border-color: var(--good); }
+.control.alarm { border-color: var(--bad); background: #5c1219; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.control .actions button { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.1rem; }
+.turrets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; align-items: start; }
+.notice { padding: .75rem 1rem; border: 1px solid var(--busy); border-radius: 8px; }
+.notice button { margin-left: .5rem; }
+.muted, time { color: var(--muted); }
+ol { list-style: none; margin: 0; padding: 0; max-height: 20rem; overflow-y: auto; }
+li { padding: .4rem 0; border-bottom: 1px solid var(--line); }
+time { display: inline-block; min-width: 7rem; font-variant-numeric: tabular-nums; }

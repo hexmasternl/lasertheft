@@ -1,0 +1,16 @@
+[Unit]
+Description=Lasertheft hub
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/lasertheft-hub -http :80 -data /var/lib/lasertheft/turrets.json
+# With a siren on GPIO17, add: -siren-pin 17
+DynamicUser=yes
+StateDirectory=lasertheft
+SupplementaryGroups=gpio
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

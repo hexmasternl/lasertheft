@@ -1,0 +1,38 @@
+@let t = turret();
+<header>
+  <h3>{{ t.name }} <small>{{ t.id }}</small></h3>
+  <span class="badge" [class]="status().level">{{ status().text }}</span>
+</header>
+
+@if (!editing()) {
+  <dl>
+    <div><dt>Battery</dt>
+      <dd [class.low]="battery()?.low">{{ battery()?.text ?? 'Unknown' }}{{ battery()?.low ? ' – low' : '' }}</dd></div>
+    <div><dt>Speed</dt><dd>{{ t.sweepSpeed }}°/s</dd></div>
+    <div><dt>Sweep</dt><dd>{{ t.startAngle }}–{{ t.startAngle + 100 }}°</dd></div>
+  </dl>
+  <div class="actions">
+    <button type="button" (click)="hub.calibrate(t.id)" [disabled]="!t.online">Calibrate</button>
+    <button type="button" (click)="editing.set(true); removing.set(false)">Settings</button>
+  </div>
+} @else {
+  <form (submit)="save($event)">
+    <label>Name <input name="name" [defaultValue]="t.name" required maxlength="40" autocomplete="off"></label>
+    <label>Sweep speed (°/s)
+      <input name="sweepSpeed" type="number" min="10" max="120" required [defaultValue]="t.sweepSpeed"></label>
+    <label>Pause at each end (s)
+      <input name="pause" type="number" min="0" max="10" step="0.1" required [defaultValue]="t.pauseMs / 1000"></label>
+    <label>Start angle (°)
+      <input name="startAngle" type="number" min="0" max="80" required [defaultValue]="t.startAngle"></label>
+    <label class="check"><input name="enabled" type="checkbox" [defaultChecked]="t.enabled"> Enabled</label>
+    <div class="actions">
+      <button type="submit" class="primary">Save</button>
+      <button type="button" (click)="editing.set(false)">Cancel</button>
+      @if (removing()) {
+        <button type="button" class="danger" (click)="hub.remove(t.id)">Confirm remove</button>
+      } @else {
+        <button type="button" (click)="removing.set(true)">Remove</button>
+      }
+    </div>
+  </form>
+}
